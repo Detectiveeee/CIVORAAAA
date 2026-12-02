@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  --emerald: #087b63;
+  --emerald-dark: #075e4b;
+  --teal: #38a9a0;
+  --blue: #76b7d8;
+  --ivory: #f7f8f4;
+  --ink: #17372f;
+  --muted: #667b75;
+  --line: #dfe9e4;
+}
+
+.stApp {
+  background: linear-gradient(145deg, #fbfcf9 0%, #f3f7f3 100%);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+}
+h1, h2, h3, [data-testid="stMetricLabel"] {
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+}
+[data-testid="stSidebar"] {
+  background: rgba(255,255,255,.96);
+  border-right: 1px solid var(--line);
+  padding: 1.2rem 1rem;
+}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] { gap: .35rem; }
+.hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  border-radius: 28px;
+  padding: 58px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(118,183,216,.28), transparent 24%),
+    radial-gradient(circle at 72% 78%, rgba(56,169,160,.18), transparent 22%),
+    linear-gradient(125deg, #fff 0%, #eff8f3 100%);
+  border: 1px solid rgba(8,123,99,.10);
+  box-shadow: 0 24px 60px rgba(32,74,62,.10);
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 280px; height: 280px;
+  right: -50px; bottom: -130px;
+  border: 46px solid rgba(8,123,99,.06);
+  border-radius: 50%;
+}
+.brand {
+  color: var(--emerald);
+  font: 800 28px "Manrope";
+  letter-spacing: .12em;
+}
+.hero h1 { font-size: 48px; line-height: 1.08; max-width: 700px; margin: 18px 0; }
+.hero p { color: var(--muted); font-size: 18px; max-width: 620px; }
+.card, [data-testid="stForm"], [data-testid="stExpander"] {
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 28px rgba(44,83,71,.07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(44,83,71,.12); }
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: #eaf6f1; color: var(--emerald); font-size: 22px;
+}
+.metric-card {
+  background: white; border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; min-height: 118px;
+  box-shadow: 0 8px 22px rgba(44,83,71,.055);
+}
+.metric-card strong { display: block; font: 800 30px "Manrope"; color: var(--emerald); }
+.metric-card span { color: var(--muted); font-size: 14px; }
+.mode-badge {
+  display: inline-block; padding: 7px 12px; border-radius: 999px;
+  background: #eaf6f1; color: var(--emerald-dark); font-weight: 700; font-size: 12px;
+}
+.notice {
+  background: #eff7fb; border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 12px 16px; color: #355f75;
+}
+.stButton > button, [data-testid="stFormSubmitButton"] > button {
+  border-radius: 12px; border: 1px solid var(--emerald);
+  background: var(--emerald); color: white; font-weight: 700;
+  padding: .55rem 1rem; transition: all .18s ease;
+}
+.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
+  background: var(--emerald-dark); border-color: var(--emerald-dark);
+  transform: translateY(-1px);
+}
+.stTextInput input, .stTextArea textarea, .stSelectbox div[data-baseweb="select"] {
+  border-radius: 11px;
+}
+footer { opacity: .75; }
+@media (max-width: 800px) {
+  .hero { padding: 34px 24px; min-height: 330px; }
+  .hero h1 { font-size: 36px; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
